@@ -1,0 +1,32 @@
+Pre-requisito
+---COMO EJECUTAR
+-----------------
+Ejecuta cada comando dentro de la carpeta del módulo (no en la raíz del workspace).
+1) Instalar commons (en este orden)
+
+commons-microservicios
+mvn clean install -DskipTests
+commons-alumnos
+mvn clean install -DskipTests
+commons-examenes
+mvn clean install -DskipTests
+2) Levantar infraestructura
+
+microservicios-eureka (primero)
+mvn spring-boot:run
+3) Levantar microservicios de negocio
+
+microservicios-usuarios
+mvn spring-boot:run
+microservicios-examenes
+mvn spring-boot:run
+microservicios-respuestas
+mvn spring-boot:run
+microservicios-cursos
+mvn spring-boot:run
+4) Levantar gateway de entrada (solo uno)
+
+O microservicios-gateway
+mvn spring-boot:run
+O microservicios-zuul
+mvn spring-boot:run
